@@ -2,9 +2,14 @@
 # The site sends every visit to the current docs at leafphp.dev.
 # The translated pages are still in src/ for anyone who picks this up again.
 
+# The base directory has no package.json, so Netlify installs nothing.
 [build]
-  publish = "redirect"
+  base = "redirect"
+  publish = "."
   command = "echo 'redirect only, nothing to build'"
+
+[build.environment]
+  NODE_VERSION = "20"
 
 [[redirects]]
   from = "/*"
