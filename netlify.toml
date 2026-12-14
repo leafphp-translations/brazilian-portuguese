@@ -1,7 +1,13 @@
-[build.environment]
-  NODE_VERSION = "16"
-  NPM_FLAGS = "--version" # prevent Netlify npm install
+# This translation covers Leaf 3 and is no longer built.
+# The site sends every visit to the current docs at leafphp.dev.
+# The translated pages are still in src/ for anyone who picks this up again.
 
 [build]
-  publish = ".vitepress/dist"
-  command = "npx pnpm i --store=node_modules/.pnpm-store && npm run build"
+  publish = "redirect"
+  command = "echo 'redirect only, nothing to build'"
+
+[[redirects]]
+  from = "/*"
+  to = "https://leafphp.dev/"
+  status = 301
+  force = true
